@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>後台管理｜RIDEFORM 馭風車庫</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111418'/%3E%3Ctext x='32' y='44' font-size='34' font-family='Arial' font-weight='bold' fill='%23ff7a1a' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/styles.css?v=20261216c">
+<link rel="stylesheet" href="assets/css/admin.css?v=20261216c">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html" aria-label="回到 RIDEFORM 首頁">
+    <span class="brand-mark" aria-hidden="true">R</span>
+    <span>RIDEFORM<small>後台管理</small></span>
+  </a>
+  <nav class="site-nav" aria-label="後台選單">
+    <a href="index.html">回到網站</a>
+    <button type="button" class="btn btn-small" id="logoutBtn" hidden>登出</button>
+  </nav>
+</header>
+
+<main class="container admin-main">
+  <!-- 登入 -->
+  <section id="loginView" class="login-wrap" aria-labelledby="loginTitle">
+    <form class="card login-card" id="loginForm">
+      <p class="eyebrow">管理者登入</p>
+      <h1 id="loginTitle">後台管理</h1>
+      <div class="field">
+        <label for="loginAccount">帳號</label>
+        <input id="loginAccount" type="text" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label for="loginPassword">密碼</label>
+        <input id="loginPassword" type="password" autocomplete="current-password" required>
+      </div>
+      <button type="submit" class="btn btn-primary login-submit" id="loginBtn">登入</button>
+      <p class="login-error" id="loginError" role="alert" aria-live="polite"></p>
+      <p class="fineprint">僅限管理者使用。此為示範後台，登入驗證在瀏覽器端進行。</p>
+    </form>
+  </section>
+
+  <!-- 後台 -->
+  <section id="dashboardView" hidden aria-labelledby="dashTitle">
+    <div class="admin-head">
+      <div>
+        <p class="eyebrow">管理者後台</p>
+        <h1 id="dashTitle">網站內容管理</h1>
+      </div>
+      <p class="fineprint" id="dataStatus" aria-live="polite"></p>
+    </div>
+
+    <div class="demo-notice" role="note">
+      <strong>⚠ 示範後台提醒：</strong>登入驗證與資料僅存於此瀏覽器，不是真正的安全後台；換裝置或清除瀏覽器資料後修改會消失，客人送出的詢問也只會出現在送出當下的那台裝置。正式營運請改用真後台（伺服器＋資料庫＋正式登入驗證）。
+    </div>
+
+    <div class="admin-tabs" role="tablist" aria-label="後台功能">
+      <button type="button" role="tab" data-tab="bikes" aria-selected="true">車款管理</button>
+      <button type="button" role="tab" data-tab="parts" aria-selected="false">改裝項目管理</button>
+      <button type="button" role="tab" data-tab="inquiries" aria-selected="false">客人詢問 <span class="tab-badge" id="inqBadge" hidden></span></button>
+      <button type="button" role="tab" data-tab="backup" aria-selected="false">資料備份</button>
+    </div>
+
+    <!-- 車款 -->
+    <div class="admin-panel" id="panel-bikes" role="tabpanel">
+      <div class="panel-head">
+        <h2>車款清單</h2>
+        <button type="button" class="btn btn-primary btn-small" id="addBikeBtn">＋ 新增車款</button>
+      </div>
+      <p class="fineprint">下架的車款不會出現在前台規劃器與車款探索。修改後重新整理前台即可看到效果（同一瀏覽器）。</p>
+      <div id="bikeList" class="admin-list"></div>
+      <form class="card admin-form" id="bikeForm" hidden aria-label="車款編輯表單">
+        <h3 id="bikeFormTitle">編輯車款</h3>
+        <input type="hidden" id="bfId">
+        <div class="field-grid">
+          <div class="field"><label for="bfName">車款名稱 *</label><input id="bfName" type="text" required placeholder="例：入門街車 250cc"></div>
+          <div class="field"><label for="bfExamples">代表車型</label><input id="bfExamples" type="text" placeholder="例：Honda CB250R、KTM 250 Duke"></div>
+          <div class="field"><label for="bfType">類型</label>
+            <select id="bfType">
+              <option value="scooter">速克達</option><option value="naked">街車 Naked</option>
+              <option value="sport">跑車 Sport</option><option value="adventure">多功能 Adventure</option>
+              <option value="cafe">復古 Café / Cruiser</option><option value="electric">電動</option>
+            </select></div>
+          <div class="field"><label for="bfLicense">駕照級距</label>
+            <select id="bfLicense"><option value="ordinary">普通重機</option><option value="large">大型重機</option></select></div>
+          <div class="field"><label for="bfPower">動力</label>
+            <select id="bfPower"><option value="fuel">燃油</option><option value="electric">電動</option></select></div>
+          <div class="field"><label for="bfCc">排氣量 cc（電動填 0）</label><input id="bfCc" type="number" min="0" step="1"></div>
+          <div class="field"><label for="bfPriceMin">價格下限 NT$ *</label><input id="bfPriceMin" type="number" min="0" step="1000" required></div>
+          <div class="field"><label for="bfPriceMax">價格上限 NT$ *</label><input id="bfPriceMax" type="number" min="0" step="1000" required></div>
+          <div class="field"><label for="bfLevel">適合經驗</label>
+            <select id="bfLevel"><option value="1">新手可</option><option value="2">有經驗</option><option value="3">資深</option></select></div>
+          <div class="field"><label for="bfSpecs">規格標籤（逗號分隔）</label><input id="bfSpecs" type="text" placeholder="手排檔車,輕巧好操控"></div>
+        </div>
+        <div class="field"><label for="bfImg">圖片網址</label><input id="bfImg" type="url" placeholder="https://…"></div>
+        <div class="field"><label for="bfAlt">圖片說明（alt）</label><input id="bfAlt" type="text"></div>
+        <fieldset class="field"><legend>適合用途</legend>
+          <div class="check-row" id="bfUses">
+            <label><input type="checkbox" value="commute"> 日常通勤</label>
+            <label><input type="checkbox" value="mountain"> 假日山路</label>
+            <label><input type="checkbox" value="touring"> 長途旅行</label>
+            <label><input type="checkbox" value="twoup"> 雙載出遊</label>
+          </div>
+        </fieldset>
+        <fieldset class="field"><legend>風格標籤</legend>
+          <div class="check-row" id="bfStyles">
+            <label><input type="checkbox" value="scooter"> 速克達</label>
+            <label><input type="checkbox" value="naked"> 街車</label>
+            <label><input type="checkbox" value="sport"> 跑車</label>
+            <label><input type="checkbox" value="adventure"> 多功能</label>
+            <label><input type="checkbox" value="cafe"> 復古</label>
+            <label><input type="checkbox" value="electric"> 電動</label>
+          </div>
+        </fieldset>
+        <div class="field"><label for="bfDesc">介紹</label><textarea id="bfDesc" rows="3"></textarea></div>
+        <label class="publish-check"><input type="checkbox" id="bfPublished"> 上架顯示於前台</label>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary btn-small">儲存車款</button>
+          <button type="button" class="btn btn-small" id="bikeFormCancel">取消</button>
+        </div>
+        <p class="login-error" id="bikeFormError" role="alert"></p>
+      </form>
+    </div>
+
+    <!-- 改裝項目 -->
+    <div class="admin-panel" id="panel-parts" role="tabpanel" hidden>
+      <div class="panel-head">
+        <h2>改裝項目清單</h2>
+        <button type="button" class="btn btn-primary btn-small" id="addPartBtn">＋ 新增項目</button>
+      </div>
+      <p class="fineprint">下架的項目不會出現在前台改裝擬定。階段：1 安全、2 性能與實用、3 風格。</p>
+      <div id="partList" class="admin-list"></div>
+      <form class="card admin-form" id="partForm" hidden aria-label="改裝項目編輯表單">
+        <h3 id="partFormTitle">編輯改裝項目</h3>
+        <input type="hidden" id="pfId">
+        <div class="field-grid">
+          <div class="field"><label for="pfName">項目名稱 *</label><input id="pfName" type="text" required placeholder="例：輪胎升級"></div>
+          <div class="field"><label for="pfPhase">階段</label>
+            <select id="pfPhase"><option value="1">Phase 1 · 安全</option><option value="2">Phase 2 · 性能與實用</option><option value="3">Phase 3 · 風格</option></select></div>
+          <div class="field"><label for="pfMin">價格下限 NT$ *</label><input id="pfMin" type="number" min="0" step="500" required></div>
+          <div class="field"><label for="pfMax">價格上限 NT$ *</label><input id="pfMax" type="number" min="0" step="500" required></div>
+        </div>
+        <div class="field"><label for="pfNote">說明</label><input id="pfNote" type="text" placeholder="例：抓地與濕地排水，安全投資第一名"></div>
+        <label class="publish-check"><input type="checkbox" id="pfPublished"> 上架顯示於前台</label>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary btn-small">儲存項目</button>
+          <button type="button" class="btn btn-small" id="partFormCancel">取消</button>
+        </div>
+        <p class="login-error" id="partFormError" role="alert"></p>
+      </form>
+    </div>
+
+    <!-- 詢問 -->
+    <div class="admin-panel" id="panel-inquiries" role="tabpanel" hidden>
+      <div class="panel-head"><h2>客人詢問（賣車估價）</h2></div>
+      <p class="fineprint">僅顯示在此瀏覽器送出的示範表單紀錄。</p>
+      <div id="inquiryList" class="admin-list"></div>
+    </div>
+
+    <!-- 備份 -->
+    <div class="admin-panel" id="panel-backup" role="tabpanel" hidden>
+      <div class="panel-head"><h2>資料備份與還原</h2></div>
+      <div class="card backup-card">
+        <h3>匯出備份</h3>
+        <p>下載目前後台資料（車款、改裝項目、詢問）為 JSON 檔，可保存或搬到另一台裝置匯入。</p>
+        <button type="button" class="btn btn-primary btn-small" id="exportBtn">下載備份 JSON</button>
+      </div>
+      <div class="card backup-card">
+        <h3>匯入備份</h3>
+        <p>選擇先前匯出的 JSON 檔，將覆蓋目前後台資料。</p>
+        <input type="file" id="importFile" accept="application/json,.json" aria-label="選擇備份 JSON 檔">
+      </div>
+      <div class="card backup-card danger-zone">
+        <h3>重設為預設資料</h3>
+        <p>清除此瀏覽器的後台修改與詢問紀錄，回到網站內建的預設車款與改裝項目。此動作無法復原，建議先匯出備份。</p>
+        <button type="button" class="btn btn-danger-ghost btn-small" id="resetDataBtn">清除並重設</button>
+      </div>
+      <p class="fineprint" id="backupStatus" aria-live="polite"></p>
+    </div>
+  </section>
+</main>
+
+<script src="assets/js/data.js?v=20261216c"></script>
+<script src="assets/js/admin.js?v=20261216c"></script>
+</body>
+</html>
