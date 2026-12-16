@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RIDEFORM 馭風車庫｜摩托車買賣、改裝規劃與風格擬定</title>
+<meta name="description" content="RIDEFORM 馭風車庫：用購車需求規劃器依預算、駕照、用途推薦車款，再以改裝風格擬定工具估算排氣管、避震、煞車等改裝預算與分階段計畫。買車、賣車估價、驗車與保固一站規劃。">
+<meta name="keywords" content="摩托車買賣,重機,速克達,改裝,Cafe Racer,購車規劃,賣車估價,台灣機車">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RIDEFORM 馭風車庫｜先規劃，再上路">
+<meta property="og:description" content="依預算、駕照與用途推薦車款，擬定改裝風格與完整預算分配。">
+<meta property="og:image" content="https://www.webbikeworld.com/wp-content/uploads/2017/04/journey-man-1348634-unsplash-scaled.jpg">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111418'/%3E%3Ctext x='32' y='44' font-size='34' font-family='Arial' font-weight='bold' fill='%23ff7a1a' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#planner">跳到購車規劃器</a>
+<header class="site-header">
+  <a class="brand" href="#top" aria-label="RIDEFORM 馭風車庫首頁">
+    <span class="brand-mark" aria-hidden="true">R</span>
+    <span>RIDEFORM<small>馭風車庫</small></span>
+  </a>
+  <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="開啟選單">☰</button>
+  <nav id="siteNav" class="site-nav" aria-label="主要選單">
+    <a href="#planner">購車規劃</a>
+    <a href="#explore">車款探索</a>
+    <a href="#mods">改裝風格</a>
+    <a href="#summary">預算總覽</a>
+    <a href="#sell">賣車估價</a>
+    <a href="#faq">常見問題</a>
+    <a class="nav-cta" href="#planner">開始規劃</a>
+  </nav>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <img class="hero-img" src="https://www.webbikeworld.com/wp-content/uploads/2017/04/journey-man-1348634-unsplash-scaled.jpg" alt="騎士騎乘摩托車行駛於蜿蜒山路" fetchpriority="high">
+    <div class="hero-overlay"></div>
+    <div class="hero-content container">
+      <p class="eyebrow">買車・賣車・改裝，一次規劃清楚</p>
+      <h1>先規劃，再上路。<br>你的下一台車，從需求開始。</h1>
+      <p class="hero-sub">輸入預算、駕照與用途，立即得到車款建議、月付與首年持有成本；再用改裝風格擬定工具，把夢想中的樣子拆成可執行的分階段預算。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#planner">開始購車規劃 →</a>
+        <a class="btn btn-ghost" href="#mods">擬定改裝風格</a>
+      </div>
+      <ul class="hero-points">
+        <li>✓ 依台灣駕照級距推薦</li>
+        <li>✓ 含月付與首年成本試算</li>
+        <li>✓ 改裝合法性提醒</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="trust-strip container" aria-label="服務承諾">
+    <div><strong>150+ 項</strong><span>交車前檢測（範例）</span></div>
+    <div><strong>7 天</strong><span>鑑賞期方案（範例）</span></div>
+    <div><strong>12 個月</strong><span>引擎保固方案（範例）</span></div>
+    <div><strong>舊換新</strong><span>估價折抵購車金</span></div>
+  </section>
+
+  <!-- PLANNER -->
+  <section id="planner" class="section container">
+    <div class="section-head">
+      <p class="eyebrow">01 · 購車需求規劃器</p>
+      <h2>你適合什麼車？先回答 6 個問題</h2>
+      <p>調整任何選項，右側推薦與試算會即時更新。價格為台灣市場指示區間，實際售價以各品牌經銷商公告為準。</p>
+    </div>
+    <div class="planner-grid">
+      <form class="card planner-form" id="plannerForm" aria-label="購車需求表單">
+        <div class="field">
+          <label for="budgetRange">購車預算（車價）<output id="budgetOut" for="budgetRange">NT$ 300,000</output></label>
+          <input type="range" id="budgetRange" min="60000" max="1200000" step="10000" value="300000">
+          <div class="range-scale"><span>6 萬</span><span>120 萬</span></div>
+        </div>
+        <fieldset class="field">
+          <legend>駕照級距</legend>
+          <div class="chip-row" role="radiogroup" aria-label="駕照級距">
+            <label class="chip"><input type="radio" name="license" value="ordinary"> 普通重機（250cc 以下）</label>
+            <label class="chip"><input type="radio" name="license" value="large" checked> 大型重機（250cc 以上）</label>
+          </div>
+        </fieldset>
+        <div class="field-grid">
+          <div class="field">
+            <label for="useSelect">主要用途</label>
+            <select id="useSelect">
+              <option value="commute">日常通勤</option>
+              <option value="mountain" selected>假日山路</option>
+              <option value="touring">長途旅行</option>
+              <option value="twoup">雙載出遊</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="expSelect">騎乘經驗</label>
+            <select id="expSelect">
+              <option value="beginner">新手（1 年內）</option>
+              <option value="intermediate" selected>有經驗（1–5 年）</option>
+              <option value="advanced">資深（5 年以上）</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="styleSelect">偏好風格</label>
+            <select id="styleSelect">
+              <option value="any">不限，先看合適</option>
+              <option value="scooter">速克達</option>
+              <option value="naked" selected>街車 Naked</option>
+              <option value="sport">跑車 Sport</option>
+              <option value="adventure">多功能 Adventure</option>
+              <option value="cafe">復古 Café / Cruiser</option>
+              <option value="electric">電動</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="powerSelect">動力偏好</label>
+            <select id="powerSelect">
+              <option value="any" selected>油電皆可</option>
+              <option value="fuel">燃油</option>
+              <option value="electric">電動</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="downSelect">頭期款比例</label>
+            <select id="downSelect">
+              <option value="0">0%（全額貸試算）</option>
+              <option value="0.2" selected>20%</option>
+              <option value="0.3">30%</option>
+              <option value="0.5">50%</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="yearsSelect">分期年期</label>
+            <select id="yearsSelect">
+              <option value="3">3 年（36 期）</option>
+              <option value="5" selected>5 年（60 期）</option>
+              <option value="7">7 年（84 期）</option>
+            </select>
+          </div>
+        </div>
+        <p class="fineprint">月付以年利率 6.5% 指示試算，未含開辦費；實際核貸條件依金融機構審核為準。</p>
+      </form>
+
+      <div class="planner-results" aria-live="polite">
+        <div id="recommendations" class="rec-list"></div>
+        <div class="card cost-card">
+          <h3>以首選車款試算</h3>
+          <dl class="cost-grid">
+            <div><dt>預估車價</dt><dd id="costBike">—</dd></div>
+            <div><dt>頭期款</dt><dd id="costDown">—</dd></div>
+            <div><dt>每月月付</dt><dd id="costMonthly" class="accent">—</dd></div>
+            <div><dt>首年持有成本*</dt><dd id="costFirstYear">—</dd></div>
+          </dl>
+          <p class="fineprint" id="costBreakdown">*含牌照稅、燃料費、強制險與任意險估算、定期保養與油／電費，不含改裝與裝備。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPLORE -->
+  <section id="explore" class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">02 · 車款探索</p>
+        <h2>從類型與預算，找到你的候選清單</h2>
+        <p>點「加入規劃」即可把車款帶入下方預算總覽，與改裝、裝備一起計算。</p>
+      </div>
+      <div class="filter-bar card">
+        <div class="field">
+          <label for="filterType">車款類型</label>
+          <select id="filterType">
+            <option value="all">全部類型</option>
+            <option value="scooter">速克達</option>
+            <option value="naked">街車 Naked</option>
+            <option value="sport">跑車 Sport</option>
+            <option value="adventure">多功能 Adventure</option>
+            <option value="cafe">復古 Café / Cruiser</option>
+            <option value="electric">電動</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filterBudget">預算上限</label>
+          <select id="filterBudget">
+            <option value="9999999">不限</option>
+            <option value="150000">15 萬內</option>
+            <option value="300000">30 萬內</option>
+            <option value="500000">50 萬內</option>
+            <option value="800000">80 萬內</option>
+          </select>
+        </div>
+        <p class="filter-count" id="filterCount" aria-live="polite"></p>
+      </div>
+      <div id="bikeGrid" class="bike-grid"></div>
+      <p class="fineprint">車款名稱為市場常見範例，規格與價格為概略指示值，可能因年式與配備不同；購買前請向經銷商確認最新售價與庫存。</p>
+    </div>
+  </section>
+
+  <!-- MODS -->
+  <section id="mods" class="section container">
+    <div class="section-head">
+      <p class="eyebrow">03 · 改裝風格擬定</p>
+      <h2>先決定風格，再決定花錢順序</h2>
+      <p>選擇風格方向，勾選想改的項目，即時估算總價區間，並自動排成「安全 → 性能 → 風格」三階段計畫。</p>
+    </div>
+    <div class="mod-styles" id="modStyles" role="radiogroup" aria-label="改裝風格"></div>
+    <div class="mods-grid">
+      <div class="card">
+        <div class="mods-head">
+          <h3>改裝項目</h3>
+          <button type="button" class="btn btn-small" id="applyStyleBtn">套用此風格建議清單</button>
+        </div>
+        <div id="partsList" class="parts-list"></div>
+      </div>
+      <div class="mods-side">
+        <figure class="mod-photo card">
+          <img id="modStyleImg" src="https://labierretappezzeria.it/wordpress/wp-content/uploads/2024/04/egor-myznik-in7NMXevtrQ-unsplash-scaled.jpg" alt="復古改裝摩托車停靠在磚牆旁">
+          <figcaption id="modStyleDesc"></figcaption>
+        </figure>
+        <div class="card">
+          <h3>改裝預算估算</h3>
+          <p class="mod-total" id="modTotal" aria-live="polite">NT$ 0</p>
+          <p class="fineprint" id="modRange"></p>
+          <div id="phasePlan" class="phase-plan"></div>
+        </div>
+        <div class="card legal-card">
+          <h3>⚠ 台灣改裝合法性提醒（一般性資訊）</h3>
+          <ul>
+            <li>排氣管更換須留意噪音與排放檢驗，建議選用有合格標章／認證之產品，並保留文件供驗車與臨檢出示。</li>
+            <li>車體結構、車架、引擎本體等重大變更不得擅自改裝；涉及車身型式變更者，應依監理機關規定辦理變更登記。</li>
+            <li>燈系顏色、亮度與照射角度須符合法規，避免藍／紅光源與過亮改裝燈造成違規與安全疑慮。</li>
+            <li>煞車、避震、輪胎屬安全關鍵部件，請由專業店家施工並做完整測試，切勿只追求外觀。</li>
+            <li>定期檢驗前先自我檢查：號牌、燈系、排氣噪音、輪胎胎紋與煞車效能。</li>
+          </ul>
+          <p class="fineprint">以上為一般性整理，不構成法律意見；實際規定以交通部公路局與各監理所最新公告為準。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUMMARY -->
+  <section id="summary" class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">04 · 預算分配總覽</p>
+        <h2>你的完整購車計畫</h2>
+        <p>車款、改裝、裝備與首年保險稅費一次看清。計畫會自動存在這台裝置的瀏覽器裡，下次回來繼續調整。</p>
+      </div>
+      <div class="summary-grid">
+        <div class="card" id="summaryCard">
+          <h3 id="summaryTitle">尚未選擇車款</h3>
+          <div class="alloc-bar" id="allocBar" role="img" aria-label="預算分配比例圖"></div>
+          <ul class="alloc-legend" id="allocLegend"></ul>
+          <dl class="cost-grid">
+            <div><dt>總預算（首年）</dt><dd id="sumTotal" class="accent">—</dd></div>
+            <div><dt>預估月付（車＋改裝）</dt><dd id="sumMonthly">—</dd></div>
+          </dl>
+          <div class="field">
+            <label for="gearRange">人身裝備預算（安全帽、手套、防摔衣等）<output id="gearOut">NT$ 25,000</output></label>
+            <input type="range" id="gearRange" min="5000" max="100000" step="5000" value="25000">
+          </div>
+          <div class="summary-actions">
+            <button type="button" class="btn btn-primary" id="copyBtn">複製計畫摘要</button>
+            <button type="button" class="btn" id="printBtn">列印／存 PDF</button>
+            <button type="button" class="btn btn-danger-ghost" id="resetBtn">清除重填</button>
+          </div>
+          <p class="fineprint" id="saveNote" aria-live="polite"></p>
+        </div>
+        <figure class="summary-photo card">
+          <img src="https://www.krwlawyers.com/cms/thumbnails/24/960x0/images/blog/tushar-ranjan-KljbjTvk4q8-unsplash.2507011454159.jpg" alt="安全帽放在地面上，背景是停放的摩托車" loading="lazy">
+          <figcaption>裝備預算別省：合身的全罩安全帽與手套，是每趟騎乘的第一道防線。</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS / SERVICES -->
+  <section class="section container">
+    <div class="section-head">
+      <p class="eyebrow">05 · 買車流程與保障</p>
+      <h2>從規劃到交車，每一步都透明</h2>
+    </div>
+    <ol class="process">
+      <li><strong>1. 線上規劃</strong><span>用規劃器鎖定車款與預算，帶著摘要來店或線上諮詢。</span></li>
+      <li><strong>2. 實車賞車試乘</strong><span>確認座高、騎姿與車況，安排試乘路線。</span></li>
+      <li><strong>3. 檢測與文件</strong><span>車況檢測報告、里程與維修紀錄核對，合約條款逐項說明。</span></li>
+      <li><strong>4. 分期／舊換新</strong><span>分期方案試算、舊車估價折抵，一次辦妥。</span></li>
+      <li><strong>5. 交車與保固</strong><span>過戶、保險、驗車協助，交車後保固與回廠保養提醒。</span></li>
+    </ol>
+    <div class="service-grid">
+      <article class="card service">
+        <img src="https://images.pexels.com/photos/3823218/pexels-photo-3823218.jpeg?auto=compress&cs=tinysrgb&dpr=1&fit=crop&pl=y0tf&w=1000&h=500" alt="技師在維修廠檢修摩托車" loading="lazy">
+        <h3>驗車與檢測</h3>
+        <p>引擎、電系、煞車、避震與車架逐項檢查，附檢測報告；定期檢驗到期前主動提醒。</p>
+      </article>
+      <article class="card service">
+        <img src="https://www.rudysnemiega.eu/content/images/2024/08/mateusz-suski-qEhznlwNiYU-unsplash.jpg" alt="兩位騎士騎乘多功能車行經山區公路" loading="lazy">
+        <h3>保固與售後</h3>
+        <p>引擎與變速箱保固方案、道路救援加購、回廠保養紀錄雲端保存，轉手時更有價值。</p>
+      </article>
+      <article class="card service">
+        <img src="https://images.squarespace-cdn.com/content/v1/5d1d73854d6d790001242ecd/1593664447310-511FVUYZFXMSL4L6WRY3/two-wander-taiwan-taipei-scooter-waterfall?format=1500w" alt="台北街頭大量機車騎士等候通行" loading="lazy">
+        <h3>分期與舊換新</h3>
+        <p>多家金融方案比較、舊車估價折抵、電動車補助協助申請，月付壓力先算給你看。</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- SELL -->
+  <section id="sell" class="section section-alt">
+    <div class="container sell-grid">
+      <div>
+        <p class="eyebrow">06 · 賣車估價</p>
+        <h2>舊車值多少？先線上粗估</h2>
+        <p>填寫車況即可得到概略估價區間。此為示範表單：資料只保存在你的瀏覽器，不會傳送到任何伺服器；正式估價仍需實車檢測。</p>
+        <ul class="check-list">
+          <li>✓ 免費估價，不賣也沒關係</li>
+          <li>✓ 可折抵新車購車金（舊換新）</li>
+          <li>✓ 過戶文件協助辦理</li>
+        </ul>
+      </div>
+      <form class="card" id="sellForm" aria-label="賣車估價示範表單">
+        <div class="field-grid">
+          <div class="field"><label for="sellBrand">品牌／車款</label><input id="sellBrand" required placeholder="例：Yamaha MT-07"></div>
+          <div class="field"><label for="sellYear">出廠年份</label><input id="sellYear" type="number" min="1990" max="2026" required placeholder="2021"></div>
+          <div class="field"><label for="sellKm">里程（公里）</label><input id="sellKm" type="number" min="0" step="100" required placeholder="18000"></div>
+          <div class="field"><label for="sellPrice">當年新車價（NT$）</label><input id="sellPrice" type="number" min="10000" step="1000" required placeholder="365000"></div>
+          <div class="field"><label for="sellCond">車況</label>
+            <select id="sellCond"><option value="1">優良，無事故</option><option value="0.85">普通，有使用痕跡</option><option value="0.65">待整理／曾倒車</option></select>
+          </div>
+          <div class="field"><label for="sellContact">聯絡方式（示範，不外傳）</label><input id="sellContact" placeholder="手機或 LINE ID"></div>
+        </div>
+        <button class="btn btn-primary" type="submit">取得粗估區間</button>
+        <p id="sellResult" class="sell-result" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="section container">
+    <div class="section-head">
+      <p class="eyebrow">07 · 常見問題</p>
+      <h2>買車與改裝前，先搞懂這些</h2>
+    </div>
+    <div class="faq-list">
+      <details><summary>普通重機和大型重機差在哪？</summary><p>以排氣量區分：普通重型機車為 50cc 以上、250cc 以下；大型重型機車為 250cc 以上，需另外考取駕照。路權與停車規定也不同，規劃器已依駕照級距幫你過濾車款。</p></details>
+      <details><summary>預算有限，先改哪裡最有感？</summary><p>建議順序是安全優先：輪胎、煞車來令／油管、避震設定與行車記錄器；再來才是排氣管與外觀。改裝擬定工具已用三階段幫你排好順序。</p></details>
+      <details><summary>改排氣管會不會驗車不過？</summary><p>重點在噪音與排放是否符合標準。選用有認證標章的產品、保留合格文件，並在檢驗前確認消音塞與觸媒狀態，能大幅降低風險；規定細節以監理機關公告為準。</p></details>
+      <details><summary>分期買車要注意什麼？</summary><p>看總繳金額而不只月付：利率、開辦費、提前清償違約金都要確認。本站試算以年利率 6.5% 指示，實際條件依金融機構核貸為準。</p></details>
+      <details><summary>舊車估價為什麼和網路行情不同？</summary><p>里程、事故紀錄、保養完整度、改裝還原程度與市場供需都會影響價格。線上粗估僅供參考，實車檢測後才能給出正式收購價。</p></details>
+      <details><summary>電動機車適合長途嗎？</summary><p>市區通勤與固定路線最適合；長途需規劃換電／充電站點與續航餘裕。若常跑山路與雙載，建議在規劃器選「長途旅行」比較燃油車款的持有成本。</p></details>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <p class="brand brand-footer"><span class="brand-mark" aria-hidden="true">R</span><span>RIDEFORM<small>馭風車庫</small></span></p>
+      <p>品牌、聯絡資訊與服務承諾皆為範例佔位內容，正式上線前請替換為店家真實資料。</p>
+    </div>
+    <div>
+      <h3>聯絡我們（佔位）</h3>
+      <ul>
+        <li>地址：台北市○○區○○路 000 號</li>
+        <li>電話：(02) 0000-0000</li>
+        <li>LINE：@rideform-example</li>
+        <li>營業時間：週一至週六 10:00–20:00</li>
+      </ul>
+    </div>
+    <div>
+      <h3>快速連結</h3>
+      <ul>
+        <li><a href="#planner">購車需求規劃器</a></li>
+        <li><a href="#mods">改裝風格擬定</a></li>
+        <li><a href="#sell">賣車估價</a></li>
+        <li><a href="#faq">常見問題</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container photo-credits">
+    <h3>照片來源</h3>
+    <p>本站使用真實攝影照片，來源包含 Unsplash 與 Pexels 攝影師作品，完整清單與授權提醒見 <a href="SOURCES.md">SOURCES.md</a>。主要來源頁：
+      <a href="https://www.webbikeworld.com/category/gear-brands/dainese/" rel="noopener">webBikeWorld</a>、
+      <a href="https://www.pexels.com/sv-se/sok/motorcykelridning/" rel="noopener">Pexels</a>、
+      <a href="https://www.hippopx.com/en/free-photo-zybif/download/2388x1668" rel="noopener">HippoPx</a>、
+      <a href="https://wallup.net/preview/?wallpaper=kawasaki-ninja-superbike-bike-motorbike-motorcycle-muscle-12" rel="noopener">Wallup</a>。
+    </p>
+    <p class="fineprint">© <span id="year"></span> RIDEFORM 馭風車庫（範例品牌）。價格與規格為指示值，不構成要約。</p>
+  </div>
+</footer>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
