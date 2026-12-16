@@ -19,7 +19,7 @@ const BIKES = window.RideformData.effectiveBikes();
 const bikeMid = b => (b.priceMin + b.priceMax) / 2;
 const MOD_STYLES = window.RideformData.DEFAULT_MOD_STYLES;
 const PARTS = window.RideformData.effectiveParts();
-const PHASES = window.RideformData.PHASES;
+const MOD_PHASES = window.RideformData.PHASES;
 
 /* ---------- 狀態 ---------- */
 const state = {
@@ -158,7 +158,7 @@ $("partsList").innerHTML = PARTS.map(p=>`
 <label class="part">
 <input type="checkbox" value="${p.id}" ${state.parts.includes(p.id)?"checked":""} aria-label="${p.name}">
 <span><strong>${p.name} ${style.parts.includes(p.id)?'<span class="rec-badge">★ 此風格推薦</span>':""}</strong>
-<small>${p.note}｜${PHASES[p.phase]}</small></span>
+<small>${p.note}｜${MOD_PHASES[p.phase]}</small></span>
 <span class="part-price">${NT(p.min)}–${NT(p.max)}</span>
 </label>`).join("");
 $("partsList").querySelectorAll("input[type=checkbox]").forEach(cb=>{
@@ -186,7 +186,7 @@ $("modRange").textContent = t.chosen.length
 $("phasePlan").innerHTML = [1,2,3].map(ph=>{
 const items = t.chosen.filter(p=>p.phase===ph);
 const sum = items.reduce((s,p)=>s+(p.min+p.max)/2,0);
-return `<div class="phase"><h4>${PHASES[ph]}${items.length?` · 約 ${NT(sum)}`:""}</h4>
+return `<div class="phase"><h4>${MOD_PHASES[ph]}${items.length?` · 約 ${NT(sum)}`:""}</h4>
 <p>${items.length? items.map(p=>p.name).join("、"): "此階段尚未規劃項目"}</p></div>`;
 }).join("");
 }
